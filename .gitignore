@@ -1,0 +1,7 @@
+# downloaded tools and their state are never committed
+downloads/
+zap/
+zap-home/
+.venv/
+security-reports/
+*.log

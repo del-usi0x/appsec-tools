@@ -1,0 +1,14 @@
+title = "appsec-tools gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Third-party and generated folders are not our source code"
+paths = [
+  '''(^|[\\/])node_modules([\\/]|$)''',
+  '''(^|[\\/])\.next([\\/]|$)''',
+  '''(^|[\\/])\.venv([\\/]|$)''',
+  '''(^|[\\/])security-reports([\\/]|$)''',
+  '''(^|[\\/])package-lock\.json$''',
+]
