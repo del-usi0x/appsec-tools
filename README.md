@@ -1,8 +1,9 @@
 # appsec-tools
 
 One PowerShell command that runs a full application-security check on a Node.js / Next.js
-project before it ships: leaked secrets, vulnerable dependencies, static analysis, runtime (usually what sloppers need)
-security-header checks and an OWASP ZAP scan against the locally running production build.
+project before it ships: leaked secrets, vulnerable dependencies, static analysis, runtime
+security-header checks (usually what sloppers need) and an OWASP ZAP scan against the locally
+running production build.
 
 The output is a single `SUMMARY.txt` with PASS/FAIL per stage plus the detailed report of
 every tool, so the result can be reviewed like a SOC ticket: what was checked, what failed,
@@ -18,7 +19,7 @@ where the evidence is.
 | 4. Runtime checks | project script `scripts/security-check.mjs` | Security headers, CSP and nonce uniqueness, Trusted Types, exposed source maps, hidden files, error pages |
 | 5. Dynamic scan | [OWASP ZAP](https://www.zaproxy.org) quick scan | Spider plus active attacks (XSS, injection, path traversal) |
 
-The scan fails, if any stage fails, so it can gate a release or a CI job.
+The scan fails if any stage fails, so it can gate a release or a CI job.
 
 ## Usage
 
@@ -32,7 +33,7 @@ powershell -ExecutionPolicy Bypass -File .\Invoke-AppSecScan.ps1 -ProjectPath "C
 ```
 
 Reports are written to `<project>\security-reports\<timestamp>\` and that folder should be
-GIT-IGNORED!!!, because reports can contain sensitive details.
+git-ignored, because reports can contain sensitive details.
 
 ## Requirements
 
@@ -43,13 +44,15 @@ GIT-IGNORED!!!, because reports can contain sensitive details.
 - in the target project: a `build` npm script and `scripts/security-check.mjs` for stage 4
 
 Download every tool from its official source and verify the published SHA-256/SHA-512
-checksum before use, sometimes it can be buggy.
+checksum before use; sometimes it can be buggy.
 
 ## Safety
 
 - ZAP only attacks `http://127.0.0.1:<Port>`, the build started by the script itself and bound
-  to the loopback interface only, never
-  an external host. Only scan applications you own or are authorized to test. But ofc you can setup it, also use it on your own risk if you want to check it on real infrastructure, the tool is not weak and at the same time it is not strong, you gotta be careful anyway.
+  to the loopback interface only, never an external host. Only scan applications you own or are
+  authorized to test. But of course you can set it up and use it at your own risk if you want to
+  check it on real infrastructure; the tool is not weak, and at the same time it is not strong,
+  so you gotta be careful anyway.
 - Semgrep downloads rules from the registry but runs with `--metrics=off`; source code does
   not leave the machine.
 - Gitleaks runs with `--redact`, so findings in the report do not reprint the secret.
@@ -61,4 +64,4 @@ checksum before use, sometimes it can be buggy.
 - hosting account settings and MFA
 - business-logic flaws (authorization, IDOR, race conditions), which need manual testing
 
-If you have any suggestion or want to unlock the max potential of this tool, you can dm me. 
+Suggestions are welcome; feel free to message me.
