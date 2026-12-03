@@ -41,7 +41,7 @@ git-ignored, because reports can contain sensitive details.
 - `gitleaks` and `osv-scanner` on PATH
 - Semgrep in a virtual environment next to the script: `.venv\Scripts\semgrep.exe`
 - OWASP ZAP 2.17 extracted to `zap\ZAP_2.17.0\` next to the script, and Java 17+
-- in the target project: a `build` npm script and `scripts/security-check.mjs` for stage 4
+- In the target project: a `build` npm script and `scripts/security-check.mjs` for stage 4
 
 Download every tool from its official source and verify the published SHA-256/SHA-512
 checksum before use; sometimes it can be buggy.
